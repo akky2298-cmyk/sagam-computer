@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS Dashboard | Sangam Computer Institute</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- CORE DASHBOARD LAYOUT -->
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR COMPONENT -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="sidebar-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    SANGAM <span>SCI</span>
+                </a>
+            </div>
+
+            <!-- Logged-in User profile card -->
+            <div class="sidebar-user">
+                <div class="sidebar-avatar" id="user-avatar-initials">SC</div>
+                <div class="sidebar-user-info">
+                    <h4 id="user-profile-name">Loading Profile...</h4>
+                    <span id="user-profile-role">student</span>
+                </div>
+            </div>
+
+            <!-- Dynamic Sidebar Navigation Links -->
+            <ul class="sidebar-nav" id="sidebar-nav-container">
+                <!-- Populated dynamically via dashboard.js based on role -->
+            </ul>
+
+            <div class="sidebar-footer">
+                <button onclick="handleLogout()" class="btn btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN WORKSPACE CONTENT -->
+        <main class="dashboard-main">
+            <!-- Header bar -->
+            <header class="dash-header">
+                <div class="dash-header-title">
+                    <h2 id="dash-header-role-title">Dashboard Terminal</h2>
+                    <p id="dash-header-breadcrumbs">Sangam Computer Institute, Aurangabad, Bihar</p>
+                </div>
+                <div class="dash-header-actions">
+                    <button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <span id="dash-live-date" style="font-size: 0.88rem; font-weight: 600; color: var(--text-muted);">
+                        31st May 2026
+                    </span>
+                </div>
+            </header>
+
+            <div class="dash-ribbon">
+                <div>
+                    <span class="ribbon-badge">New</span>
+                    <strong>Fresh Updates:</strong> Student enrollments, faculty notes, and bulletin posts are all synced live.
+                </div>
+                <div class="ribbon-meta">Keep the dashboard organized with one clean workspace.</div>
+            </div>
+
+            <!-- Dashboard Inner Contents -->
+            <div class="dash-container" id="dash-content-container">
+
+                <!-- ==================== ROLE: STUDENT SECTIONS ==================== -->
+                <div id="student-portal" class="role-portal" style="display:none;">
+                    
+                    <!-- Tab: Overview -->
+                    <section id="student-overview" class="dash-section active">
+                        <div class="dash-two-columns">
+                            <!-- Left Col: Notice board teaser & Quick Stats -->
+                            <div>
+                                <div class="grid-cards-3" style="grid-template-columns: repeat(2, 1fr); margin-bottom: 2rem;">
+                                    <div class="summary-card">
+                                        <div class="sum-details">
+                                            <h3>My Class Attendance</h3>
+                                            <span id="student-stat-attendance">0%</span>
+                                        </div>
+                                        <div class="sum-icon blue"><i class="fas fa-calendar-check"></i></div>
+                                    </div>
+                                    <div class="summary-card">
+                                        <div class="sum-details">
+                                            <h3>Average Grade Marks</h3>
+                                            <span id="student-stat-marks">Pending</span>
+                                        </div>
+                                        <div class="sum-icon teal"><i class="fas fa-chart-line"></i></div>
+                                    </div>
+                                </div>
+
+                                <div class="notice-panel">
+                                    <div class="notice-panel-header">
+                                        <h3><i class="fas fa-bullhorn" style="color: var(--primary);"></i> Campus Notice Board</h3>
+                                    </div>
+                                    <div class="notice-list" id="student-notices-list">
+                                        <!-- Notices populated here -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Col: Profile Summary Card -->
+                            <div>
+                                <div class="profile-card">
+                                    <div class="profile-card-cover"></div>
+                                    <div class="profile-card-avatar" id="student-p-avatar">S</div>
+                                    <div class="profile-card-details">
+                                        <h3 id="student-p-name">Loading student...</h3>
+                                        <p class="email" id="student-p-email">student@email.com</p>
+                                        <div class="profile-details-grid">
+                                            <div class="profile-detail-item">
+                                                <label>Roll Number</label>
+                                                <span id="student-p-roll">SCI-TEMP</span>
+                                            </div>
+                                            <div class="profile-detail-item">
+                                                <label>Enrolled Course</label>
+                                                <span id="student-p-course">BCA</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Tab: Study Notes Library -->
+                    <section id="student-notes" class="dash-section">
+                        <div class="notes-dashboard-grid">
+                            <div class="notes-course-sidebar">
+                                <h3>Notes Library</h3>
+                                <ul class="notes-course-list" id="student-library-course-list">
+                                    <!-- Courses listing for study files loaded here -->
+                                </ul>
+                            </div>
+                            <div class="note-viewer">
+                                <div id="note-viewer-pane" class="note-empty-state">
+                                    <i class="fas fa-book-open"></i>
+                                    <h3>Select a Course chapter to read online</h3>
+                                    <p>Select any category on the left sidebar to access chapter lectures.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Tab: Notice Board -->
+                    <section id="student-notices" class="dash-section">
+                        <div class="notice-panel" style="max-width: 800px; margin: 0 auto;">
+                            <div class="notice-panel-header">
+                                <h3>Full Bulletin Archive</h3>
+                            </div>
+                            <div class="notice-list" id="student-full-notices-list">
+                                <!-- All notices list -->
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Tab: Ask a Mentor -->
+                    <section id="student-queries" class="dash-section">
+                        <div class="dash-two-columns">
+                            <!-- Left: Form to ask a question -->
+                            <div class="card-form">
+                                <h3 class="card-form-title"><i class="fas fa-question-circle"></i> Ask a Mentor</h3>
+                                <form id="ask-query-form" onsubmit="handleAskQuery(event)">
+                                    <div class="form-group">
+                                        <label for="query-mentor">Select Faculty / Subject Advisor</label>
+                                        <div class="input-wrapper">
+                                            <i class="fas fa-user-tie" style="z-index: 2;"></i>
+                                            <select id="query-mentor" class="input-control" style="padding-left: 2.8rem; cursor: pointer;" required>
+                                                <!-- Mentor selection list -->
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="query-text">Your Specific Query / Question</label>
+                                        <textarea id="query-text" class="input-control" style="padding-left: 1rem; height: 120px; resize: none;" placeholder="Explain your doubt clearly..." required></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                        Post Query to Faculty <i class="fas fa-paper-plane"></i>
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Right: Timeline of queries and answers -->
+                            <div>
+                                <h3 style="margin-bottom: 1.2rem;"><i class="fas fa-history"></i> Ticket Timeline</h3>
+                                <div class="queries-timeline" id="student-queries-timeline">
+                                    <!-- Queries history -->
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+
+                <!-- ==================== ROLE: MENTOR SECTIONS ==================== -->
+                <div id="mentor-portal" class="role-portal" style="display:none;">
+                    
+                    <!-- Tab: Mentor Overview / Welcome -->
+                    <section id="mentor-overview" class="dash-section active">
+                        <div class="grid-cards-3">
+                            <div class="summary-card">
+                                <div class="sum-details">
+                                    <h3>Assigned Students</h3>
+                                    <span id="mentor-stat-students">0</span>
+                                </div>
+                                <div class="sum-icon blue"><i class="fas fa-users"></i></div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="sum-details">
+                                    <h3>Notes Published</h3>
+                                    <span id="mentor-stat-notes">0</span>
+                                </div>
+                                <div class="sum-icon teal"><i class="fas fa-book"></i></div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="sum-details">
+                                    <h3>Pending Questions</h3>
+                                    <span id="mentor-stat-queries">0</span>
+                                </div>
+                                <div class="sum-icon orange"><i class="fas fa-envelope-open-text"></i></div>
+                            </div>
+                        </div>
+                        
+                        <div class="notice-panel" style="max-width: 800px;">
+                            <div class="notice-panel-header">
+                                <h3>Welcome Back, Faculty</h3>
+                            </div>
+                            <p style="color: var(--text-muted); font-size: 0.95rem;">
+                                Use the sidebar navigation to upload chapter notes for BCA, ADCA, or Tally. You can also view questions asked by students from Aurangabad, Bihar, and reply to clarify their doubts.
+                            </p>
+                        </div>
+                    </section>
+
+                    <!-- Tab: Manage Notes -->
+                    <section id="mentor-notes" class="dash-section">
+                        <div class="dash-two-columns">
+                            <!-- Left: Create/Upload new note -->
+                            <div class="card-form">
+                                <h3 class="card-form-title"><i class="fas fa-file-upload"></i> Publish Chapter Notes</h3>
+                                <form id="publish-note-form" onsubmit="handlePublishNote(event)">
+                                    <div class="form-group">
+                                        <label for="note-course">Assign to Course</label>
+                                        <div class="input-wrapper">
+                                            <i class="fas fa-graduation-cap" style="z-index:2;"></i>
+                                            <select id="note-course" class="input-control" style="padding-left: 2.8rem; cursor: pointer;" required>
+                                                <!-- Course dropdown -->
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-row-2">
+                                        <div class="form-group">
+                                            <label for="note-subject">Subject Title</label>
+                                            <div class="input-wrapper">
+                                                <i class="fas fa-bookmark"></i>
+                                                <input type="text" id="note-subject" class="input-control" placeholder="E.g. Accounting" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="note-chapter">Chapter Name</label>
+                                            <div class="input-wrapper">
+                                                <i class="fas fa-heading"></i>
+                                                <input type="text" id="note-chapter" class="input-control" placeholder="Chapter 1: Intro" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="note-content">Lecture Content (HTML supported for structures)</label>
+                                        <textarea id="note-content" class="input-control" style="padding: 1rem; height: 180px; resize: vertical; font-family: monospace;" placeholder="Write notes here... HTML tags like <h3>, <p>, <ul>, <li> are allowed." required></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary" style="width:100%;">
+                                        Upload Study Note <i class="fas fa-upload"></i>
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Right: View Published Notes list -->
+                            <div>
+                                <h3 style="margin-bottom: 1.2rem;"><i class="fas fa-folder-open"></i> My Published Notes</h3>
+                                <div class="queries-timeline" id="mentor-published-notes-list">
+                                    <!-- List of notes published by this mentor -->
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Tab: Student Queries -->
+                    <section id="mentor-queries" class="dash-section">
+                        <div class="table-container">
+                            <div class="table-header-bar">
+                                <h3>Student Doubts & Questions</h3>
+                            </div>
+                            <table class="lms-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Question</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="mentor-queries-table-body">
+                                    <!-- Queries list -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Tab: Student Performance Grades -->
+                    <section id="mentor-grades" class="dash-section">
+                        <div class="table-container">
+                            <div class="table-header-bar">
+                                <h3>Record Grades & Attendance</h3>
+                            </div>
+                            <table class="lms-table">
+                                <thead>
+                                    <tr>
+                                        <th>Roll Number</th>
+                                        <th>Student Name</th>
+                                        <th>Course</th>
+                                        <th>Attendance</th>
+                                        <th>Marks Grade</th>
+                                        <th>Modify Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="mentor-grades-table-body">
+                                    <!-- Grades table -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+
+
+                <!-- ==================== ROLE: ADMIN SECTIONS ==================== -->
+                <div id="admin-portal" class="role-portal" style="display:none;">
+                    
+                    <!-- Tab: Admin Overview / Stats -->
+                    <section id="admin-overview" class="dash-section active">
+                        <div class="grid-cards-3" style="grid-template-columns: repeat(4, 1fr);">
+                            <div class="summary-card">
+                                <div class="sum-details">
+                                    <h3>Registered Students</h3>
+                                    <span id="admin-stat-students">0</span>
+                                </div>
+                                <div class="sum-icon blue"><i class="fas fa-user-graduate"></i></div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="sum-details">
+                                    <h3>Certified Courses</h3>
+                                    <span id="admin-stat-courses">0</span>
+                                </div>
+                                <div class="sum-icon teal"><i class="fas fa-laptop-code"></i></div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="sum-details">
+                                    <h3>Faculty Mentors</h3>
+                                    <span id="admin-stat-mentors">0</span>
+                                </div>
+                                <div class="sum-icon purple"><i class="fas fa-chalkboard-teacher"></i></div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="sum-details">
+                                    <h3>Bulletins Active</h3>
+                                    <span id="admin-stat-notices">0</span>
+                                </div>
+                                <div class="sum-icon orange"><i class="fas fa-bullhorn"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- notices display area -->
+                        <div class="notice-panel">
+                            <div class="notice-panel-header">
+                                <h3>Administrative Announcements</h3>
+                            </div>
+                            <div class="notice-list" id="admin-overview-notices">
+                                <!-- notices listing -->
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Tab: Manage Courses -->
+                    <section id="admin-courses" class="dash-section">
+                        <div class="dash-two-columns">
+                            <!-- Left: Create/Edit course -->
+                            <div class="card-form">
+                                <h3 class="card-form-title"><i class="fas fa-plus"></i> Add New Course</h3>
+                                <form id="add-course-form" onsubmit="handleAddCourse(event)">
+                                    <div class="form-group">
+                                        <label for="c-title">Course Title (e.g. BCA, DCA)</label>
+                                        <div class="input-wrapper">
+                                            <i class="fas fa-book"></i>
+                                            <input type="text" id="c-title" class="input-control" placeholder="Course Name" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-row-2">
+                                        <div class="form-group">
+                                            <label for="c-duration">Duration</label>
+                                            <div class="input-wrapper">
+                                                <i class="far fa-clock"></i>
+                                                <input type="text" id="c-duration" class="input-control" placeholder="E.g. 1 Year" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="c-fee">Course Fees</label>
+                                            <div class="input-wrapper">
+                                                <i class="fas fa-tags"></i>
+                                                <input type="text" id="c-fee" class="input-control" placeholder="E.g. ₹5,000 Total" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="c-syllabus">Syllabus Subjects (comma-separated)</label>
+                                        <div class="input-wrapper">
+                                            <i class="fas fa-list-ul"></i>
+                                            <input type="text" id="c-syllabus" class="input-control" placeholder="Subject A, Subject B, Subject C" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="c-description">Program Description</label>
+                                        <textarea id="c-description" class="input-control" style="padding:1rem; height:80px; resize:none;" placeholder="Short course summary details..." required></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                        Register Course <i class="fas fa-check"></i>
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Right: Courses table -->
+                            <div class="table-container">
+                                <div class="table-header-bar">
+                                    <h3>Existing Courses</h3>
+                                </div>
+                                <table class="lms-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Course Name</th>
+                                            <th>Duration</th>
+                                            <th>Fees</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-courses-table-body">
+                                        <!-- dynamic course lists -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Tab: Manage Mentors -->
+                    <section id="admin-mentors" class="dash-section">
+                        <div class="dash-two-columns">
+                            <!-- Left: Create/Add mentor -->
+                            <div class="card-form">
+                                <h3 class="card-form-title"><i class="fas fa-user-plus"></i> Hire Faculty Mentor</h3>
+                                <form id="add-mentor-form" onsubmit="handleAddMentor(event)">
+                                    <div class="form-group">
+                                        <label for="m-name">Faculty Full Name</label>
+                                        <div class="input-wrapper">
+                                            <i class="fas fa-user"></i>
+                                            <input type="text" id="m-name" class="input-control" placeholder="Mentor Name" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="m-email">Email Address</label>
+                                        <div class="input-wrapper">
+                                            <i class="fas fa-envelope"></i>
+                                            <input type="email" id="m-email" class="input-control" placeholder="mentor@sangam.com" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-row-2">
+                                        <div class="form-group">
+                                            <label for="m-subject">Subject Assigned</label>
+                                            <div class="input-wrapper">
+                                                <i class="fas fa-graduation-cap"></i>
+                                                <input type="text" id="m-subject" class="input-control" placeholder="E.g. BCA Theory" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="m-password">System Password</label>
+                                            <div class="input-wrapper">
+                                                <i class="fas fa-lock"></i>
+                                                <input type="password" id="m-password" class="input-control" placeholder="••••••••" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                        Hire Faculty <i class="fas fa-plus"></i>
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Right: Mentors table -->
+                            <div class="table-container">
+                                <div class="table-header-bar">
+                                    <h3>Active Mentors</h3>
+                                </div>
+                                <table class="lms-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Faculty Name</th>
+                                            <th>Subject Domain</th>
+                                            <th>Email</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-mentors-table-body">
+                                        <!-- Mentors dynamic list -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Tab: Manage Students -->
+                    <section id="admin-students" class="dash-section">
+                        <div class="table-container">
+                            <div class="table-header-bar">
+                                <h3>Student Enrollments Management</h3>
+                            </div>
+                            <table class="lms-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Course Enrolled</th>
+                                        <th>Admission Status</th>
+                                        <th>Roll Number</th>
+                                        <th>Action Controls</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-students-table-body">
+                                    <!-- Students dynamic approvals list -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Tab: Global Bulletins -->
+                    <section id="admin-notices" class="dash-section">
+                        <div class="dash-two-columns">
+                            <!-- Left: Create notice -->
+                            <div class="card-form">
+                                <h3 class="card-form-title"><i class="fas fa-edit"></i> Create Announcement</h3>
+                                <form id="add-notice-form" onsubmit="handleAddNotice(event)">
+                                    <div class="form-group">
+                                        <label for="n-title">Announcement Title</label>
+                                        <div class="input-wrapper">
+                                            <i class="fas fa-heading"></i>
+                                            <input type="text" id="n-title" class="input-control" placeholder="Bulletin Title" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="n-content">Announcement Details</label>
+                                        <textarea id="n-content" class="input-control" style="padding:1rem; height:120px; resize:none;" placeholder="Write notice details..." required></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary" style="width:100%;">
+                                        Post Announcement <i class="fas fa-bullhorn"></i>
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Right: Notice archive -->
+                            <div class="table-container">
+                                <div class="table-header-bar">
+                                    <h3>Notice Bulletin Archive</h3>
+                                </div>
+                                <table class="lms-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Title</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-notices-table-body">
+                                        <!-- Admin notices dynamic rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ==================== MODALS & FORMS DIALOGS ==================== -->
+    
+    <!-- Modal: Reply to student query (Mentor portal) -->
+    <div class="modal" id="reply-modal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3>Solve Student Doubt</h3>
+                <button onclick="closeReplyModal()" class="close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="reply-form" onsubmit="handleQueryReplySubmit(event)">
+                <input type="hidden" id="reply-query-id">
+                <div class="modal-body">
+                    <p style="margin-bottom:1rem;"><strong>Student Question:</strong></p>
+                    <p id="reply-student-question" style="background: var(--bg-main); padding: 1rem; border-radius: var(--radius-sm); font-size: 0.92rem; margin-bottom: 1.5rem; font-style: italic;"></p>
+                    <div class="form-group">
+                        <label for="reply-text-area">Write Mentor Reply</label>
+                        <textarea id="reply-text-area" class="input-control" style="padding: 1rem; height: 120px; resize: none;" placeholder="Explain solution..." required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" onclick="closeReplyModal()" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-accent">Submit Answer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Edit Student Grade (Mentor portal) -->
+    <div class="modal" id="grade-modal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3>Submit Student Report Card</h3>
+                <button onclick="closeGradeModal()" class="close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="grade-form" onsubmit="handleGradeSubmit(event)">
+                <input type="hidden" id="grade-student-email">
+                <div class="modal-body">
+                    <h4 id="grade-student-title" style="margin-bottom: 1rem;">Student Name</h4>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="grade-attendance">Attendance %</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-calendar-check"></i>
+                                <input type="text" id="grade-attendance" class="input-control" placeholder="E.g. 85%" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="grade-marks">Marks Scored (e.g. 75/100)</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-chart-bar"></i>
+                                <input type="text" id="grade-marks" class="input-control" placeholder="E.g. 90/100" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" onclick="closeGradeModal()" class="btn btn-secondary">Close</button>
+                    <button type="submit" class="btn btn-primary">Save Grades</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- CORE JS MODULES -->
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

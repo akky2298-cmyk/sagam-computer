@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sangam Computer Institute Multi-Role Login Portal. Access Student, Mentor, or Admin dashboards.">
+    <title>Login Portal | Sangam Computer Institute</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- NAV BAR FOR LOGOUT STATE -->
+    <nav class="navbar" style="position: absolute; background: transparent; border-bottom: none;">
+        <a href="index.html" class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            SANGAM <span>COMPUTER</span>
+        </a>
+        <div class="nav-btns">
+            <button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle Theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <a href="index.html" class="btn btn-secondary"><i class="fas fa-home"></i> Back to Website</a>
+        </div>
+    </nav>
+
+    <!-- MAIN AUTH WRAPPER -->
+    <main class="auth-wrapper">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <i class="fas fa-key"></i>
+                    <span>Login Terminal</span>
+                </div>
+                <p>Access your classes, online lecture notes, and administrative controls.</p>
+            </div>
+
+            <!-- TAB CONTROLS -->
+            <div class="auth-tabs">
+                <button class="tab-btn active" onclick="switchLoginRole('student', this)">
+                    <i class="fas fa-user-graduate"></i> Student
+                </button>
+                <button class="tab-btn" onclick="switchLoginRole('mentor', this)">
+                    <i class="fas fa-chalkboard-teacher"></i> Mentor
+                </button>
+                <button class="tab-btn" onclick="switchLoginRole('admin', this)">
+                    <i class="fas fa-user-shield"></i> Admin
+                </button>
+            </div>
+
+            <!-- AUTHENTICATION FORM CONTROLLER -->
+            <div class="auth-form-container">
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <input type="hidden" id="login-role" value="student">
+                    
+                    <div class="form-group">
+                        <label for="login-email">Registered Email</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="login-email" class="input-control" placeholder="example@sangam.com" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">Account Password</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="login-password" class="input-control" placeholder="••••••••" required>
+                        </div>
+                    </div>
+
+                    <div class="form-footer">
+                        <label class="checkbox-label">
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#" class="forgot-link" onclick="handleForgotPassword(event)">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full">
+                        Sign In <i class="fas fa-sign-in-alt"></i>
+                    </button>
+                </form>
+
+                <!-- DEMO CREDENTIAL PANEL -->
+                <div class="demo-credentials" id="demo-credentials-box">
+                    <p><i class="fas fa-info-circle"></i> Quick Demo Login:</p>
+                    <div id="demo-details">
+                        Student: <span>student@sangam.com</span> / <span>student</span><br>
+                        Mentor: <span>mentor@sangam.com</span> / <span>mentor</span><br>
+                        Admin: <span>admin@sangam.com</span> / <span>admin</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- CORE JS MODULES -->
+    <script src="js/app.js"></script>
+    <script>
+        // Track the current role
+        let currentRole = 'student';
+
+        // Switch login roles UI tabs
+        function switchLoginRole(role, btnEl) {
+            currentRole = role;
+            document.getElementById('login-role').value = role;
+            
+            // Toggle active button style
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            btnEl.classList.add('active');
+
+            // Reset Form Fields
+            document.getElementById('login-email').value = '';
+            document.getElementById('login-password').value = '';
+
+            // Update placeholder & demo login help text
+            const emailInput = document.getElementById('login-email');
+            const demoBox = document.getElementById('demo-details');
+            
+            if (role === 'student') {
+                emailInput.placeholder = 'student@sangam.com';
+                demoBox.innerHTML = `Email: <span>student@sangam.com</span><br>Password: <span>student</span>`;
+            } else if (role === 'mentor') {
+                emailInput.placeholder = 'mentor@sangam.com';
+                demoBox.innerHTML = `Email: <span>mentor@sangam.com</span><br>Password: <span>mentor</span>`;
+            } else if (role === 'admin') {
+                emailInput.placeholder = 'admin@sangam.com';
+                demoBox.innerHTML = `Email: <span>admin@sangam.com</span><br>Password: <span>admin</span>`;
+            }
+        }
+
+        // Handle Login Submission
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            const role = document.getElementById('login-role').value || 'student';
+
+            const result = DB.login(email, password, role);
+            if (result.success) {
+                showToast(`Welcome back, ${result.user.name}!`, 'success');
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1000);
+            } else {
+                const fallback = `Invalid ${role.charAt(0).toUpperCase() + role.slice(1)} credentials. Use ${role}@sangam.com / ${role}`;
+                showToast(result.message || fallback, 'error');
+            }
+        }
+
+        // Forgot password utility
+        function handleForgotPassword(event) {
+            event.preventDefault();
+            showToast('For demo accounts, use default credentials: student/mentor/admin', 'info');
+        }
+
+        // Redirect user if already logged in
+        window.addEventListener('DOMContentLoaded', () => {
+            const user = DB.getCurrentUser();
+            if (user) {
+                window.location.href = 'dashboard.html';
+                return;
+            }
+
+            const activeButton = document.querySelector('.tab-btn.active');
+            if (activeButton) {
+                switchLoginRole('student', activeButton);
+            } else {
+                document.getElementById('login-role').value = 'student';
+            }
+        });
+    </script>
+</body>
+</html>

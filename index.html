@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sangam Computer Institute in Aurangabad, Bihar offers professional computer education, including BCA, ADCA, Tally Prime, DCA, and Python, complete with online lecture notes and career placements.">
+    <title>Sangam Computer Institute | Aurangabad, Bihar</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- NAV BAR -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            SANGAM <span>COMPUTER</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#hero" class="nav-item active">Home</a></li>
+            <li><a href="#courses" class="nav-item">Courses</a></li>
+            <li><a href="#notes-showcase" class="nav-item">Online Notes</a></li>
+            <li><a href="#about" class="nav-item">About Us</a></li>
+            <li><a href="#contact" class="nav-item">Contact</a></li>
+        </ul>
+        <div class="nav-btns">
+            <button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle Theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <a href="login.html" class="btn btn-secondary">Student Login</a>
+            <button onclick="openRegistrationModal()" class="btn btn-primary">Apply Online</button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <span class="badge-location">
+                <i class="fas fa-map-marker-alt"></i> Aurangabad, Bihar
+            </span>
+            <h1>Unlock Your Career in <span class="grad-text">IT & Software</span></h1>
+            <p>Welcome to Sangam Computer Institute, the premier computer center in Aurangabad, Bihar. Learn industry-aligned courses like BCA preparation, ADCA, Tally Prime & GST, Python coding, and DCA. Access full syllabus chapters and online notes instantly.</p>
+            <div class="hero-btns">
+                <a href="#courses" class="btn btn-primary">
+                    Explore Courses <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="#notes-showcase" class="btn btn-secondary">
+                    View Sample Notes <i class="fas fa-book-reader"></i>
+                </a>
+            </div>
+        </div>
+        <div class="hero-illustration">
+            <div class="main-image-container">
+                <i class="fas fa-user-graduate"></i>
+                <!-- Floating Micro Cards for visual aesthetics -->
+                <div class="floating-card fc-1">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h4>ISO Certified</h4>
+                        <p>100% Valid Certificates</p>
+                    </div>
+                </div>
+                <div class="floating-card fc-2">
+                    <i class="fas fa-cloud-download-alt"></i>
+                    <div>
+                        <h4>Online Notes</h4>
+                        <p>Access study material 24/7</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS COUNTERS -->
+    <section class="section" style="padding-top: 0; margin-top: -2rem;">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <div class="stat-number">1200+</div>
+                <div class="stat-label">Students Trained</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fas fa-award"></i></div>
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Years of Excellence</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                <div class="stat-number">8+</div>
+                <div class="stat-label">Expert Mentors</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
+                <div class="stat-number">85%</div>
+                <div class="stat-label">Placement Success</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COURSES DISPLAY -->
+    <section class="section" id="courses" style="background: rgba(99, 102, 241, 0.02);">
+        <div class="section-header">
+            <h2>Our Educational <span class="grad-text">Programs</span></h2>
+            <p>Choose from our specialized programs designed to turn you into a computer expert. We cover basic computing, advanced application development, and business accounting systems.</p>
+        </div>
+        <div class="courses-grid" id="landing-courses-grid">
+            <!-- Populated dynamically via JS -->
+        </div>
+    </section>
+
+    <!-- ONLINE STUDY MATERIAL SHOWCASE -->
+    <section class="section" id="notes-showcase">
+        <div class="notes-intro">
+            <div class="notes-intro-text">
+                <h2>Access Smart <span class="grad-text" style="background: linear-gradient(135deg, var(--secondary) 0%, #ffffff 100%);">Online Notes</span> & E-Books</h2>
+                <p>No need to purchase expensive books. At Sangam Computer Institute, all students get access to an exclusive digital library containing chapter-by-chapter course notes, code snippets, and standard accounts ledger notes.</p>
+                <div class="notes-features">
+                    <div class="note-feat-item"><i class="fas fa-check"></i> <span>Handwritten notes compiled by experts</span></div>
+                    <div class="note-feat-item"><i class="fas fa-check"></i> <span>Executable code templates for Python and C</span></div>
+                    <div class="note-feat-item"><i class="fas fa-check"></i> <span>Real financial GST entry guidelines for Tally users</span></div>
+                </div>
+                <a href="login.html" class="btn btn-primary" style="background: var(--secondary); box-shadow: none;">
+                    Go to Library <i class="fas fa-lock-open"></i>
+                </a>
+            </div>
+            <div class="notes-visual">
+                <div class="note-book-mockup">
+                    <p>Notes Library</p>
+                    <h3>LMS NOTES</h3>
+                    <div>
+                        <i class="fas fa-book-open" style="font-size: 2.2rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NOTES LIST SECTION -->
+        <div class="notes-list-container">
+            <h3 style="margin-bottom: 2rem; text-align: center; color: var(--text-main); font-size: 1.3rem;">📚 Available Study Materials</h3>
+            <div class="notes-items-grid">
+                <!-- MS Office Notes -->
+                <div class="notes-item-card">
+                    <div class="notes-item-icon"><i class="fas fa-file-excel"></i></div>
+                    <div class="notes-item-content">
+                        <h4>MS Office Notes</h4>
+                        <p>Complete guide to Word, Excel & PowerPoint for professional office work.</p>
+                    </div>
+                    <div class="notes-item-actions">
+                        <button class="notes-btn notes-btn-view" onclick="viewNotes('ms-office')">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                        <button class="notes-btn notes-btn-download" onclick="downloadNotes('ms-office')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+
+                <!-- C Programming Notes -->
+                <div class="notes-item-card">
+                    <div class="notes-item-icon"><i class="fas fa-code"></i></div>
+                    <div class="notes-item-content">
+                        <h4>C Programming Notes</h4>
+                        <p>Fundamentals to advanced concepts with pointers, arrays & data structures.</p>
+                    </div>
+                    <div class="notes-item-actions">
+                        <button class="notes-btn notes-btn-view" onclick="viewNotes('c-programming')">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                        <button class="notes-btn notes-btn-download" onclick="downloadNotes('c-programming')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Database Management Notes -->
+                <div class="notes-item-card">
+                    <div class="notes-item-icon"><i class="fas fa-database"></i></div>
+                    <div class="notes-item-content">
+                        <h4>Database Management Notes</h4>
+                        <p>SQL, ER diagrams, normalization & real-world database design patterns.</p>
+                    </div>
+                    <div class="notes-item-actions">
+                        <button class="notes-btn notes-btn-view" onclick="viewNotes('dbms')">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                        <button class="notes-btn notes-btn-download" onclick="downloadNotes('dbms')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tally Prime & GST Notes -->
+                <div class="notes-item-card">
+                    <div class="notes-item-icon"><i class="fas fa-calculator"></i></div>
+                    <div class="notes-item-content">
+                        <h4>Tally Prime & GST Notes</h4>
+                        <p>Accounting principles, ledger management & GST filing procedures.</p>
+                    </div>
+                    <div class="notes-item-actions">
+                        <button class="notes-btn notes-btn-view" onclick="viewNotes('tally-gst')">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                        <button class="notes-btn notes-btn-download" onclick="downloadNotes('tally-gst')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Python Notes -->
+                <div class="notes-item-card">
+                    <div class="notes-item-icon"><i class="fas fa-snake"></i></div>
+                    <div class="notes-item-content">
+                        <h4>Python Programming Notes</h4>
+                        <p>Python syntax, OOP concepts, libraries & data science basics with NumPy & Pandas.</p>
+                    </div>
+                    <div class="notes-item-actions">
+                        <button class="notes-btn notes-btn-view" onclick="viewNotes('python')">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                        <button class="notes-btn notes-btn-download" onclick="downloadNotes('python')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Web Development Notes -->
+                <div class="notes-item-card">
+                    <div class="notes-item-icon"><i class="fas fa-globe"></i></div>
+                    <div class="notes-item-content">
+                        <h4>Web Development Notes</h4>
+                        <p>HTML, CSS, JavaScript & responsive design for modern web applications.</p>
+                    </div>
+                    <div class="notes-item-actions">
+                        <button class="notes-btn notes-btn-view" onclick="viewNotes('web-dev')">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                        <button class="notes-btn notes-btn-download" onclick="downloadNotes('web-dev')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STUDENT TESTIMONIALS -->
+    <section class="section" style="background: rgba(20, 184, 166, 0.02);">
+        <div class="section-header">
+            <h2>What Our <span class="grad-text">Students Say</span></h2>
+            <p>Read success stories from students who graduated from Sangam Institute and are working in modern careers.</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="test-card">
+                <div class="test-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>"I completed my ADCA and Tally course here. The mentors explain ledger management in detail, and the online notes are incredibly helpful to revise at home. Got placed as a junior accountant locally!"</p>
+                <div class="test-user">
+                    <div class="user-avatar">AS</div>
+                    <div class="user-info">
+                        <h4>Aman Singh</h4>
+                        <span>ADCA Alumnus</span>
+                    </div>
+                </div>
+            </div>
+            <div class="test-card">
+                <div class="test-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>"Studying BCA theory notes from Sangam helped me crack my university practical exams easily. Rajesh sir explains double pointers and DBMS triggers in a simplified manner."</p>
+                <div class="test-user">
+                    <div class="user-avatar">KP</div>
+                    <div class="user-info">
+                        <h4>Kirti Patel</h4>
+                        <span>BCA Student</span>
+                    </div>
+                </div>
+            </div>
+            <div class="test-card">
+                <div class="test-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                </div>
+                <p>"The classroom labs are well-maintained with high-speed internet. Learning Python programming and statistics gave me the skills to pursue my higher studies in computer applications."</p>
+                <div class="test-user">
+                    <div class="user-avatar">RN</div>
+                    <div class="user-info">
+                        <h4>Ravi Nandan</h4>
+                        <span>Python Alumnus</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section" id="about">
+        <div class="section-header">
+            <h2>About <span class="grad-text">Sangam Institute</span></h2>
+            <p>Our mission is to make advanced computing education accessible, affordable, and practical for youth in Aurangabad, Bihar.</p>
+        </div>
+        <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+            <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem;">
+                Founded with the vision to bridge the digital gap in Bihar, Sangam Computer Institute stands as a beacon of high-quality vocational education. We provide standard laboratory classrooms, certified study materials, and direct mentor support to guide students through real-world applications. Whether you are aiming for college degrees (BCA), office administration credentials (ADCA, DCA), or accounting skills (Tally Prime), our courses prepare you for immediate work opportunities.
+            </p>
+            <div class="hero-btns" style="justify-content: center;">
+                <button onclick="openRegistrationModal()" class="btn btn-primary">Apply for Next Batch</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT DETAILS & INTEGRATED MAP -->
+    <section class="section" id="contact" style="background: rgba(99, 102, 241, 0.01); border-top: 1px solid var(--border-color);">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Get In Touch With Us</h3>
+                <p>Have questions about registration fees, batch schedules, or courses? Contact us or drop by our campus in Aurangabad, Bihar.</p>
+                
+                <div class="info-list">
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="info-text">
+                            <h4>Our Campus Location</h4>
+                            <p>Sangam Computer Institute, Near Ramesh Chowk, Aurangabad, Bihar - 824101</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div class="info-text">
+                            <h4>Call / WhatsApp</h4>
+                            <p>+91 98765 43210 / +91 87654 32109</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="info-text">
+                            <h4>Email Address</h4>
+                            <p>info@sangamcomputer.com, admissions@sangam.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-map">
+                <div class="map-placeholder-icon">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <div class="map-placeholder-title">Interactive Map Location</div>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; max-width: 320px;">
+                    Ramesh Chowk, Mahatma Gandhi Path, Aurangabad, Bihar (Pin: 824101)
+                </p>
+                <!-- Aesthetic visual coordinates grid represent map -->
+                <svg width="220" height="100" viewBox="0 0 220 100" style="background: var(--bg-main); border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                    <g stroke="var(--border-color)" stroke-width="1">
+                        <line x1="0" y1="25" x2="220" y2="25" />
+                        <line x1="0" y1="50" x2="220" y2="50" />
+                        <line x1="0" y1="75" x2="220" y2="75" />
+                        <line x1="55" y1="0" x2="55" y2="100" />
+                        <line x1="110" y1="0" x2="110" y2="100" />
+                        <line x1="165" y1="0" x2="165" y2="100" />
+                    </g>
+                    <!-- Road pathways -->
+                    <path d="M 0,50 Q 110,40 220,50" fill="none" stroke="var(--text-muted)" stroke-width="6" opacity="0.3"/>
+                    <path d="M 110,0 Q 100,50 110,100" fill="none" stroke="var(--text-muted)" stroke-width="6" opacity="0.3"/>
+                    <!-- Pin marker -->
+                    <circle cx="110" cy="48" r="8" fill="var(--primary)" />
+                    <circle cx="110" cy="48" r="14" fill="none" stroke="var(--primary)" stroke-width="2" opacity="0.5">
+                        <animate attributeName="r" values="8;18;8" dur="2s" repeatCount="indefinite" />
+                    </circle>
+                    <text x="125" y="52" font-family="sans-serif" font-size="10" font-weight="bold" fill="var(--text-main)">SCI Campus</text>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-about">
+                <h3>SANGAM COMPUTER</h3>
+                <p>Empowering the student community of Aurangabad, Bihar with highly specialized computer science and accounting courses. Accelerate your career growth today.</p>
+                <div class="social-links">
+                    <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Navigation</h4>
+                <ul>
+                    <li><a href="#hero">Home Page</a></li>
+                    <li><a href="#courses">Computer Courses</a></li>
+                    <li><a href="#notes-showcase">Notes Directory</a></li>
+                    <li><a href="#about">About Our Mission</a></li>
+                    <li><a href="login.html">Login Terminal</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Popular Courses</h4>
+                <ul>
+                    <li><a href="#courses">BCA Syllabus Class</a></li>
+                    <li><a href="#courses">ADCA Professional Training</a></li>
+                    <li><a href="#courses">Tally Prime & GST Filing</a></li>
+                    <li><a href="#courses">DCA Foundation Course</a></li>
+                    <li><a href="#courses">Python Programming Basics</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Operating Hours</h4>
+                <ul>
+                    <li><i class="far fa-clock"></i> Mon - Sat: 7:00 AM - 6:00 PM</li>
+                    <li><i class="far fa-clock"></i> Sunday: Closed</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Near Ramesh Chowk, Aurangabad, Bihar</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Sangam Computer Institute. All Rights Reserved. Designed for Educational Empowerment.</p>
+        </div>
+    </footer>
+
+    <!-- REGISTRATION / APPLICATION MODAL -->
+    <div class="modal" id="reg-modal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3>Apply for Admission</h3>
+                <button onclick="closeRegistrationModal()" class="close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="reg-form" onsubmit="handleRegistrationSubmit(event)">
+                <div class="modal-body">
+                    <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.5rem;">
+                        Fill in this form to register with Sangam Computer Institute. After submitting, our Administrator will approve your profile and assign you a student roll number.
+                    </p>
+                    <div class="form-group">
+                        <label for="reg-name">Full Student Name</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="reg-name" class="input-control" placeholder="Enter your full name" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Active Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="reg-email" class="input-control" placeholder="example@email.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Create Password</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="reg-password" class="input-control" placeholder="••••••••" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-course">Select Course Choice</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-graduation-cap" style="z-index: 2;"></i>
+                            <select id="reg-course" class="input-control" style="padding-left: 2.8rem; cursor: pointer;" required>
+                                <!-- Populated dynamically from storage -->
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" onclick="closeRegistrationModal()" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit Application</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- CORE JS MODULES -->
+    <script src="js/app.js"></script>
+    <script>
+        // Populate course selections and cards on landing load
+        function renderLandingPageData() {
+            const courses = DB.getCourses();
+            
+            // 1. Render Course Cards on Grid
+            const grid = document.getElementById('landing-courses-grid');
+            if (grid) {
+                grid.innerHTML = courses.map(course => {
+                    let badgeClass = 'badge-cert';
+                    if (course.badge === 'popular') badgeClass = 'badge-popular';
+                    if (course.badge === 'new') badgeClass = 'badge-new';
+                    
+                    return `
+                        <div class="course-card">
+                            <div class="course-header">
+                                <div class="course-icon-box">
+                                    <i class="fas ${course.icon || 'fa-book-open'}"></i>
+                                </div>
+                                <span class="course-badge ${badgeClass}">${course.badge}</span>
+                            </div>
+                            <div class="course-body">
+                                <h3>${course.title}</h3>
+                                <p>${course.description}</p>
+                                <div class="course-syllabus">
+                                    ${course.syllabus.map(topic => `<span class="syllabus-tag">${topic}</span>`).join('')}
+                                </div>
+                                <div class="course-meta">
+                                    <span><i class="far fa-clock"></i> ${course.duration}</span>
+                                    <span><i class="fas fa-tags"></i> ${course.fee}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // 2. Render Dropdown Options in registration form
+            const selectEl = document.getElementById('reg-course');
+            if (selectEl) {
+                selectEl.innerHTML = courses.map(c => `
+                    <option value="${c.title}">${c.title}</option>
+                `).join('');
+            }
+        }
+
+        // Modal triggers
+        function openRegistrationModal() {
+            document.getElementById('reg-modal').classList.add('active');
+        }
+        
+        function closeRegistrationModal() {
+            document.getElementById('reg-modal').classList.remove('active');
+        }
+
+        // Handle Registration form submission
+        function handleRegistrationSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            const course = document.getElementById('reg-course').value;
+
+            const res = DB.registerStudent(name, email, password, course);
+            if (res.success) {
+                showToast(res.message, 'success');
+                closeRegistrationModal();
+                document.getElementById('reg-form').reset();
+            } else {
+                showToast(res.message, 'error');
+            }
+        }
+
+        // View Notes Handler
+        function viewNotes(noteId) {
+            const noteNames = {
+                'ms-office': 'MS Office Notes',
+                'c-programming': 'C Programming Notes',
+                'dbms': 'Database Management Notes',
+                'tally-gst': 'Tally Prime & GST Notes',
+                'python': 'Python Programming Notes',
+                'web-dev': 'Web Development Notes'
+            };
+            showToast(`Opening ${noteNames[noteId] || 'Notes'}... Login required for full access.`, 'info');
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 1500);
+        }
+
+        // Download Notes Handler
+        function downloadNotes(noteId) {
+            const noteNames = {
+                'ms-office': 'MS_Office_Notes.pdf',
+                'c-programming': 'C_Programming_Notes.pdf',
+                'dbms': 'Database_Management_Notes.pdf',
+                'tally-gst': 'Tally_Prime_GST_Notes.pdf',
+                'python': 'Python_Programming_Notes.pdf',
+                'web-dev': 'Web_Development_Notes.pdf'
+            };
+            showToast(`Download of ${noteNames[noteId]} prepared. Please login to download.`, 'success');
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 1500);
+        }
+
+        // Page load triggers
+        window.addEventListener('DOMContentLoaded', () => {
+            renderLandingPageData();
+            
+            // Simple logic to dynamic highlighting landing items
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    navItems.forEach(x => x.classList.remove('active'));
+                    item.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
